@@ -23,7 +23,7 @@ export default async function handler(req, res) {
 
   try {
     if (body.generate_card === true) {
-      return res.status(200).json(renderCard(body.haiku_lines));
+      return res.status(200).json(renderCard(body.haiku_lines, body.source_label));
     }
     const tokens = tokenize(body.source_text);
     const { attempts, ...result } = await carveHaiku(tokens);

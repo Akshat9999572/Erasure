@@ -1,19 +1,91 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FAF7F2" />
-    <meta name="description" content="Find a little poetry in the everyday. Carve a 5–7–5 erasure haiku from any paragraph, challenge the agent, and take home a paper-inspired poetry card." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Erasure Haiku Studio — A little less, a little more.</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/assets/index-BjXY0B2A.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BptGRxLE.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erasure — find the poem, leave the rest</title>
+  <meta name="description" content="An agent that may not write a single word. It can only black out the page until a poem remains.">
+  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="/" aria-label="Erasure, home">erasure<span class="seal" aria-hidden="true"></span></a>
+    <button class="link" type="button" id="aboutOpen">About</button>
+  </header>
+
+  <section class="intro">
+    <h1>Find the poem.<br><em>Leave the rest.</em></h1>
+    <p>An agent that may not write a single word. It can only black out the page until a poem remains.</p>
+  </section>
+
+  <main class="studio">
+    <article class="sheet" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <h2 class="visually-hidden" id="sheetTitle">The page</h2>
+        <div class="sources" role="tablist" aria-label="Source page" id="sources"></div>
+        <span class="meta" id="wordCount"></span>
+      </div>
+
+      <div class="page-wrap">
+        <div class="page" id="page" aria-live="polite"></div>
+        <textarea class="page page-input" id="pageInput" hidden
+          placeholder="Paste a paragraph — a news story, a letter, a page from a book. A hundred words or more works best."
+          aria-label="Your own page" spellcheck="false"></textarea>
+      </div>
+
+      <div class="sheet-foot">
+        <p class="caption" id="caption"></p>
+        <div class="view" role="group" aria-label="How erased words appear">
+          <button type="button" class="view-btn" data-view="ink" aria-pressed="true">Ink</button>
+          <button type="button" class="view-btn" data-view="ghost" aria-pressed="false">Ghost</button>
+        </div>
+      </div>
+    </article>
+
+    <aside class="remains" aria-labelledby="remainsTitle">
+      <p class="eyebrow" id="remainsTitle">What remains</p>
+      <div class="poem is-empty" id="poem">
+        <p class="line">the poem is already here,</p>
+        <p class="line">hidden among</p>
+        <p class="line">the other words</p>
+      </div>
+      <p class="note" id="note"></p>
+
+      <div class="actions">
+        <button type="button" class="primary" id="carve">Find the poem</button>
+        <div class="secondary" id="secondary" hidden>
+          <button type="button" class="link" id="download">Download card</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="link" id="copy">Copy</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="link" id="reset">Start over</button>
+        </div>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <p>Nothing added. Something found.</p>
+    <p>&copy; Dr. Akshat Shukla</p>
+  </footer>
+
+  <dialog class="about" id="about" aria-labelledby="aboutTitle">
+    <form method="dialog">
+      <h2 id="aboutTitle">On erasure</h2>
+      <p>An erasure poem is made by taking words away. The poet starts with a page someone else wrote and removes nearly all of it, until the few words left say something the page never meant to say.</p>
+      <p>The form has a long, quiet history: Tom Phillips painting over a Victorian novel for fifty years in <em>A Humument</em>, Mary Ruefle whiting out old books, newspapers blacked out line by line with a marker.</p>
+      <p>Here an agent reads the page and chooses what to keep. It cannot add, change, or reorder a word. Once it has chosen, the page is yours: tap any word to keep or erase it.</p>
+      <button class="link" value="close">Close</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
 </html>

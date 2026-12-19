@@ -3,10 +3,10 @@
 Replaces the n8n workflow **"Agentic Erasure Haiku Studio"** with a Vercel serverless function that calls Gemini directly using your own API key.
 
 ```
-public/                  the existing built site (now calls /api/erasure-haiku instead of n8n)
-api/erasure-haiku.js     POST endpoint — same request/response contract as the n8n webhook
-lib/haiku.js             tokenizer + syllable counter, 5-7-5 validator, SVG broadside renderer
-lib/gemini.js            the agent: Gemini proposes → validator checks → errors fed back → retry
+public/                  the site: index.html, styles.css, app.js (plain files, no build step)
+api/erasure-haiku.js     POST endpoint: carve a poem, or render an SVG card
+lib/haiku.js             tokenizer, erasure validator, SVG card renderer
+lib/gemini.js            the agent: Gemini proposes, the validator checks, errors go back, retry
 scripts/dev-server.js    run locally without the Vercel CLI
 scripts/smoke-test.js    offline tests (Gemini stubbed)
 ```
@@ -19,10 +19,10 @@ scripts/smoke-test.js    offline tests (Gemini stubbed)
 | Check Generate Card Mode | `if (body.generate_card === true)` |
 | Tokenize & Count Syllables | `tokenize()` (identical, since the frontend re-verifies tokens) |
 | Carve Erasure Haiku + Gemini model + Structured Output Parser | `carveHaiku()` with Gemini JSON `responseSchema` |
-| Validate 5-7-5 Telemetry | `validateSelection()` |
+| Validate 5-7-5 Telemetry | `validateSelection()` (erasure checks only, no syllable count) |
 | Render Haiku Broadside | `renderCard()` |
 
-**What changed from n8n:** the workflow called Gemini once and returned a 422 whenever the syllable math was wrong. This version is a real loop. When a selection fails, Gemini gets the exact error back (for example, `line 2 [...] sums to 6, needs 7`) and repairs its answer. It tries up to 3 times within a 70 s budget, so you should see far fewer "No verified 5–7–5 carve" errors.
+**What changed from n8n:** there is no 5-7-5 syllable rule any more. The agent picks three short lines freely. The server still checks that it is a true erasure: every word is real, in source order, nothing added or repeated, at most 8 words per line. If a check fails, the exact problem goes back to Gemini and it tries again (up to 3 times).
 
 ## Deploy to Vercel
 
@@ -44,8 +44,8 @@ npm run mock              # http://localhost:3000 with fake Gemini (no key neede
 npm test                  # offline tests
 ```
 
-## If you have the frontend source
+## The site
 
-`public/` holds the already-built bundle, with the n8n URL swapped for `/api/erasure-haiku`. If you rebuild from the Vite/React source, change the constant `https://akshatshuklawrites.app.n8n.cloud/webhook/erasure-haiku` to `/api/erasure-haiku` and put the build output in `public/`.
+The page is plain HTML, CSS and JS in `public/`, with no build step. Pick a sample page or paste your own, then press **Find the poem**. Tap any word afterwards to keep or erase it, switch between **Ink** and **Ghost** views, and download the poem as an SVG card.
 
 Once this is live, you can deactivate the n8n workflow.

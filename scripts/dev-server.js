@@ -20,9 +20,13 @@ if (process.env.MOCK_GEMINI === '1') {
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url, init) => {
     if (!String(url).includes('generativelanguage.googleapis.com')) return realFetch(url, init);
-    // Greedy 5-7-5 picker over the word list sent in the prompt
-    const rows = JSON.parse(init.body).contents[0].parts[0].text.split('\n').slice(1).map((r) => r.split('\t')).map(([i, , s]) => [Number(i), Number(s)]);
-    let k = 0; const lines = [5, 7, 5].map((target) => { const out = []; let sum = 0; for (; k < rows.length && sum < target; k++) if (sum + rows[k][1] <= target) { out.push(rows[k][0]); sum += rows[k][1]; } return out; });
+    // Fake poet: three lines of nearby longer words, spread across the page
+    const rows = JSON.parse(init.body).contents[0].parts[0].text.split('\n').slice(1).map((r) => r.split('\t'))
+      .map(([i, w]) => [Number(i), w]).filter(([, w]) => w.replace(/[^a-z]/gi, '').length > 3);
+    const pick = (from) => rows.slice(from, from + 6).filter((_, k) => k % 2 === 0).map(([i]) => i);
+    const third = Math.floor(rows.length / 3);
+    const lines = [pick(0), pick(third), pick(2 * third)];
+    await new Promise((r) => setTimeout(r, 900));
     const out = { line_1_indices: lines[0], line_2_indices: lines[1], line_3_indices: lines[2], kigo_and_cut_note: 'mock carve' };
     return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(out) }] } }] }));
   };
