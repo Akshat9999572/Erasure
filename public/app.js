@@ -241,6 +241,7 @@ async function carve() {
   markPage(false);
   el.carve.disabled = true; el.carve.textContent = 'Reading the page…';
   el.wrap.classList.add('is-reading');
+  document.body.classList.add('is-reading');
 
   try {
     const data = await post({ source_text: text, generate_card: false });
@@ -263,6 +264,7 @@ async function carve() {
     state.busy = false;
     el.carve.disabled = false;
     el.wrap.classList.remove('is-reading');
+    document.body.classList.remove('is-reading');
   }
 }
 

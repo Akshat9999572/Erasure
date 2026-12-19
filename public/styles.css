@@ -56,9 +56,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font: 500 19px/1 var(--serif); letter-spacing: -.01em;
   color: var(--ink); text-decoration: none;
 }
-.mark { width: 26px; height: 26px; flex: none; }
+.mark { width: 30px; height: 30px; flex: none; }
 .brand.small { font: 400 13.5px var(--sans); color: var(--muted); gap: 8px; }
-.brand.small .mark { width: 18px; height: 18px; }
+.brand.small .mark { width: 20px; height: 20px; }
 
 .nav-link {
   font-size: 14px; color: var(--text); padding: 7px 12px; border-radius: 8px;
@@ -244,4 +244,22 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+}
+
+/* ——— Logo motion: the eraser rubs along the line ——— */
+.mark .rub, .mark .crumbs { transform-box: view-box; transform-origin: 0 0; }
+.top .mark .rub { animation: rub .42s ease-in-out 4 .3s; }
+.top .mark .crumbs { animation: crumbs .84s ease-out 2 .3s; }
+.top .brand:hover .mark .rub,
+body.is-reading .top .mark .rub { animation: rub .42s ease-in-out infinite; }
+.top .brand:hover .mark .crumbs,
+body.is-reading .top .mark .crumbs { animation: crumbs .84s ease-out infinite; }
+@keyframes rub {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-2.2px, .35px) rotate(-1.5deg); }
+}
+@keyframes crumbs {
+  0% { transform: translate(0, 0); opacity: 1; }
+  70% { transform: translate(-1.6px, .6px); opacity: .2; }
+  100% { transform: translate(0, 0); opacity: 1; }
 }
