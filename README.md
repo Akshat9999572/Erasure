@@ -28,7 +28,7 @@ scripts/smoke-test.js    offline tests (Gemini stubbed)
 
 1. Get a key at https://aistudio.google.com/apikey
 2. Push this folder to GitHub, then on vercel.com: **Add New → Project → import the repo**. Framework preset: **Other**. Leave the build command empty.
-3. In **Settings → Environment Variables**, add `GEMINI_API_KEY` (optionally `GEMINI_MODEL`, default `gemini-2.5-flash`).
+3. In **Settings → Environment Variables**, add `GEMINI_API_KEY` (optionally `GEMINI_MODEL`, default `gemini-3.5-flash-lite`).
 4. Deploy. The site and the API are both served from the same domain.
 
 Or with the CLI: `npx vercel`, then `npx vercel env add GEMINI_API_KEY`, then `npx vercel --prod`.
