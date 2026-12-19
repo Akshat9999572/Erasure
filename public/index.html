@@ -5,27 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Erasure — find the poem, leave the rest</title>
   <meta name="description" content="An agent that may not write a single word. It can only black out the page until a poem remains.">
-  <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f1e1d" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="top">
-    <a class="wordmark" href="/" aria-label="Erasure, home">erasure<span class="seal" aria-hidden="true"></span></a>
-    <button class="link" type="button" id="aboutOpen">About</button>
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="Erasure, home">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--clay)"/><g fill="#faf9f5"><rect x="7" y="8.5" width="18" height="3.5" rx="1.2"/><rect x="7" y="14.25" width="6" height="3.5" rx="1.2"/><rect x="19" y="14.25" width="6" height="3.5" rx="1.2"/><rect x="7" y="20" width="11" height="3.5" rx="1.2"/></g></svg>
+        <span>Erasure</span>
+      </a>
+      <nav class="nav">
+        <button class="nav-link" type="button" id="aboutOpen">About erasure</button>
+      </nav>
+    </div>
   </header>
 
   <section class="intro">
-    <h1>Find the poem.<br><em>Leave the rest.</em></h1>
+    <h1>Find the poem. <span>Leave the rest.</span></h1>
     <p>An agent that may not write a single word. It can only black out the page until a poem remains.</p>
   </section>
 
   <main class="studio">
-    <article class="sheet" aria-labelledby="sheetTitle">
+    <article class="card sheet" aria-labelledby="sheetTitle">
       <div class="sheet-head">
         <h2 class="visually-hidden" id="sheetTitle">The page</h2>
         <div class="sources" role="tablist" aria-label="Source page" id="sources"></div>
@@ -48,32 +55,45 @@
       </div>
     </article>
 
-    <aside class="remains" aria-labelledby="remainsTitle">
-      <p class="eyebrow" id="remainsTitle">What remains</p>
-      <div class="poem is-empty" id="poem">
-        <p class="line">the poem is already here,</p>
-        <p class="line">hidden among</p>
-        <p class="line">the other words</p>
-      </div>
-      <p class="note" id="note"></p>
-
-      <div class="actions">
-        <button type="button" class="primary" id="carve">Find the poem</button>
-        <div class="secondary" id="secondary" hidden>
-          <button type="button" class="link" id="download">Download card</button>
-          <span aria-hidden="true">·</span>
-          <button type="button" class="link" id="copy">Copy</button>
-          <span aria-hidden="true">·</span>
-          <button type="button" class="link" id="reset">Start over</button>
+    <div class="side">
+      <aside class="card remains" aria-labelledby="remainsTitle">
+        <p class="eyebrow" id="remainsTitle">What remains</p>
+        <div class="poem is-empty" id="poem">
+          <p class="line">the poem is already here,</p>
+          <p class="line">hidden among</p>
+          <p class="line">the other words</p>
         </div>
-      </div>
-      <p class="status" id="status" role="status"></p>
-    </aside>
+        <p class="note" id="note"></p>
+
+        <div class="actions">
+          <button type="button" class="primary" id="carve">Find the poem</button>
+          <div class="secondary" id="secondary" hidden>
+            <button type="button" class="ghost-btn" id="download">Download card</button>
+            <button type="button" class="ghost-btn" id="copy">Copy</button>
+            <button type="button" class="ghost-btn" id="reset">Start over</button>
+          </div>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </aside>
+    </div>
   </main>
 
+  <section class="how">
+      <ol class="steps" aria-label="How it works">
+        <li><span class="num">1</span><div><strong>Choose a page</strong><p>A sample, or paste your own.</p></div></li>
+        <li><span class="num">2</span><div><strong>The agent reads</strong><p>It keeps a few words, in order. It cannot add any.</p></div></li>
+        <li><span class="num">3</span><div><strong>Make it yours</strong><p>Tap words to keep or erase, then save the card.</p></div></li>
+      </ol>
+  </section>
+
   <footer class="foot">
-    <p>Nothing added. Something found.</p>
-    <p>&copy; Dr. Akshat Shukla</p>
+    <div class="foot-inner">
+      <span class="brand small">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--clay)"/><g fill="#faf9f5"><rect x="7" y="8.5" width="18" height="3.5" rx="1.2"/><rect x="7" y="14.25" width="6" height="3.5" rx="1.2"/><rect x="19" y="14.25" width="6" height="3.5" rx="1.2"/><rect x="7" y="20" width="11" height="3.5" rx="1.2"/></g></svg>
+        Nothing added. Something found.
+      </span>
+      <span>&copy; Dr. Akshat Shukla</span>
+    </div>
   </footer>
 
   <dialog class="about" id="about" aria-labelledby="aboutTitle">
@@ -82,7 +102,7 @@
       <p>An erasure poem is made by taking words away. The poet starts with a page someone else wrote and removes nearly all of it, until the few words left say something the page never meant to say.</p>
       <p>The form has a long, quiet history: Tom Phillips painting over a Victorian novel for fifty years in <em>A Humument</em>, Mary Ruefle whiting out old books, newspapers blacked out line by line with a marker.</p>
       <p>Here an agent reads the page and chooses what to keep. It cannot add, change, or reorder a word. Once it has chosen, the page is yours: tap any word to keep or erase it.</p>
-      <button class="link" value="close">Close</button>
+      <button class="primary small" value="close">Close</button>
     </form>
   </dialog>
 
