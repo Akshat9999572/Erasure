@@ -1,0 +1,14 @@
+{
+  "name": "erasure-haiku-studio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "test": "node scripts/smoke-test.js",
+    "start": "node scripts/dev-server.js",
+    "mock": "node scripts/dev-server.js --mock"
+  }
+}
