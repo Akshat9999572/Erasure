@@ -20,7 +20,7 @@ const $ = (id) => document.getElementById(id);
 const el = {
   sources: $('sources'), count: $('wordCount'), wrap: document.querySelector('.page-wrap'),
   page: $('page'), input: $('pageInput'), caption: $('caption'), view: document.querySelector('.view'),
-  poem: $('poem'), note: $('note'), carve: $('carve'), secondary: $('secondary'),
+  poem: $('poem'), carve: $('carve'), secondary: $('secondary'),
   download: $('download'), copy: $('copy'), reset: $('reset'), status: $('status'),
 };
 
@@ -129,7 +129,6 @@ el.page.addEventListener('click', (e) => {
   if (!state.carved) {
     // Begin by hand: the touched word stays, everything else goes dark.
     state.carved = true; state.keep = new Set([i]); state.breaks = null;
-    el.note.textContent = 'Carved by hand.';
     markPage(true); renderPoem(true); afterCarve();
     return;
   }
@@ -198,7 +197,7 @@ function afterCarve() {
 
 function resetCarve() {
   state.carved = false; state.keep = new Set(); state.breaks = null;
-  el.note.textContent = ''; el.secondary.hidden = true; el.view.hidden = true;
+  el.secondary.hidden = true; el.view.hidden = true;
   el.carve.textContent = 'Find the poem';
   setStatus('');
   renderPoem(false);
@@ -252,7 +251,6 @@ async function carve() {
     el.wrap.classList.remove('is-reading');
     markPage(true);
     renderPoem(true);
-    el.note.textContent = data.kigo_and_cut_note || '';
     afterCarve();
     if (matchMedia('(max-width: 900px)').matches) {
       setTimeout(() => document.querySelector('.remains').scrollIntoView({ behavior: 'smooth', block: 'start' }), 1400);
@@ -276,15 +274,56 @@ el.copy.addEventListener('click', async () => {
   catch { setStatus('Could not copy — select the poem instead.', true); }
 });
 
+/* ——— Card: the poem set onto the Canva-designed template ——— */
+let templateImage;
+const loadTemplate = () => (templateImage ??= new Promise((resolve, reject) => {
+  const img = new Image();
+  img.onload = () => resolve(img);
+  img.onerror = () => { templateImage = null; reject(new Error('Could not load the card template.')); };
+  img.src = '/card-template.png';
+}));
+
+async function renderCard(lines, label) {
+  const [img] = await Promise.all([
+    loadTemplate(),
+    document.fonts.load('400 64px "Source Serif 4"').catch(() => {}),
+    document.fonts.load('italic 400 26px "Source Serif 4"').catch(() => {}),
+  ]);
+  const W = 1080, H = 1350;
+  const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(img, 0, 0, W, H);
+
+  // Fit the longest line inside the template's clear area.
+  const family = '"Source Serif 4", Georgia, serif';
+  let size = 68;
+  do {
+    ctx.font = `400 ${size}px ${family}`;
+  } while (size > 34 && Math.max(...lines.map((l) => ctx.measureText(l).width)) > 820 && (size -= 2));
+
+  const lead = Math.round(size * 1.5);
+  const top = 640 - ((lines.length - 1) * lead) / 2; // centre of the clear area
+  ctx.fillStyle = '#141413';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  lines.forEach((line, i) => ctx.fillText(line, W / 2, top + i * lead));
+
+  if (label) {
+    ctx.font = `italic 400 26px ${family}`;
+    ctx.fillStyle = '#73726c';
+    ctx.fillText(`from ${label}`, W / 2, top + (lines.length - 1) * lead + size + 70);
+  }
+  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not create the card.'))), 'image/png'));
+}
+
 el.download.addEventListener('click', async () => {
-  const haiku_lines = poemText();
-  if (!haiku_lines.length) return;
+  const lines = poemText();
+  if (!lines.length) return;
   el.download.disabled = true; setStatus('Setting the card…');
   try {
-    const data = await post({ generate_card: true, haiku_lines, source_label: sample().label }, 20000);
-    const bytes = Uint8Array.from(atob(data.card_download_url.split(',')[1]), (c) => c.charCodeAt(0));
-    const url = URL.createObjectURL(new Blob([bytes], { type: 'image/svg+xml' }));
-    const a = Object.assign(document.createElement('a'), { href: url, download: data.card_filename || 'erasure.svg' });
+    const blob = await renderCard(lines, sample().label);
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'erasure.png' });
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setStatus('Your card is downloading.');

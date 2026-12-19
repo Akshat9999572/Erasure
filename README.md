@@ -46,6 +46,6 @@ npm test                  # offline tests
 
 ## The site
 
-The page is plain HTML, CSS and JS in `public/`, with no build step. Pick a sample page or paste your own, then press **Find the poem**. Tap any word afterwards to keep or erase it, switch between **Ink** and **Ghost** views, and download the poem as an SVG card.
+The page is plain HTML, CSS and JS in `public/`, with no build step. Pick a sample page or paste your own, then press **Find the poem**. Tap any word afterwards to keep or erase it, switch between **Ink** and **Ghost** views, and download the poem as a PNG card. The card's design was made in Canva and lives at `public/card-template.png`. The browser draws the poem onto it, so to change the card's look you only need to re-export that image (1080 × 1350, with the middle left clear).
 
 Once this is live, you can deactivate the n8n workflow.
