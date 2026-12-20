@@ -290,6 +290,7 @@ async function renderCard(lines, label) {
     document.fonts.load('italic 400 26px "Source Serif 4"').catch(() => {}),
   ]);
   const W = 1080, H = 1350;
+  const CX = 555, CY = 670, MAX_W = 740; // middle of the torn paper in the template
   const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
   const ctx = canvas.getContext('2d');
   ctx.drawImage(img, 0, 0, W, H);
@@ -299,19 +300,19 @@ async function renderCard(lines, label) {
   let size = 68;
   do {
     ctx.font = `400 ${size}px ${family}`;
-  } while (size > 34 && Math.max(...lines.map((l) => ctx.measureText(l).width)) > 820 && (size -= 2));
+  } while (size > 34 && Math.max(...lines.map((l) => ctx.measureText(l).width)) > MAX_W && (size -= 2));
 
   const lead = Math.round(size * 1.5);
-  const top = 640 - ((lines.length - 1) * lead) / 2; // centre of the clear area
+  const top = CY - ((lines.length - 1) * lead) / 2;
   ctx.fillStyle = '#141413';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  lines.forEach((line, i) => ctx.fillText(line, W / 2, top + i * lead));
+  lines.forEach((line, i) => ctx.fillText(line, CX, top + i * lead));
 
   if (label) {
     ctx.font = `italic 400 26px ${family}`;
     ctx.fillStyle = '#73726c';
-    ctx.fillText(`from ${label}`, W / 2, top + (lines.length - 1) * lead + size + 70);
+    ctx.fillText(`from ${label}`, CX, top + (lines.length - 1) * lead + size + 70);
   }
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not create the card.'))), 'image/png'));
 }
