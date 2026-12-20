@@ -324,7 +324,7 @@ el.download.addEventListener('click', async () => {
   try {
     const blob = await renderCard(lines, sample().label);
     const url = URL.createObjectURL(blob);
-    const a = Object.assign(document.createElement('a'), { href: url, download: 'erasure.png' });
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'erasure-studio.png' });
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setStatus('Your card is downloading.');

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Erasure — find the poem, leave the rest</title>
+  <title>Erasure Studio — find the poem, leave the rest</title>
   <meta name="description" content="An agent that may not write a single word. It can only black out the page until a poem remains.">
   <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1f1e1d" media="(prefers-color-scheme: dark)">
@@ -16,19 +16,22 @@
 <body>
   <header class="top">
     <div class="top-inner">
-      <a class="brand" href="/" aria-label="Erasure, home">
+      <a class="brand" href="/" aria-label="Erasure Studio, home">
         <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--clay)"/><rect x="11.6" y="22.6" width="15.4" height="2.6" rx="1.3" fill="#faf9f5"/><rect x="4.6" y="22.9" width="2.4" height="2" rx="1" fill="#faf9f5" opacity=".28"/><g class="crumbs" fill="#faf9f5"><circle cx="9.2" cy="21.5" r=".8" opacity=".85"/><circle cx="7.2" cy="21.9" r=".55" opacity=".6"/><circle cx="9.8" cy="19.6" r=".5" opacity=".55"/></g><path class="streaks" d="M3.4 12.2h3M3 15.2h2.4" stroke="#faf9f5" stroke-width="1.3" stroke-linecap="round" opacity=".55"/><g class="rub"><g transform="translate(0 .5)" stroke-linejoin="round" stroke-width="1.4"><path d="M16 19.2L24.1 14.1L20.4 8.2L12.3 13.2Z" fill="#141413" stroke="#141413"/><path d="M10.6 22.4L16 19.2L12.3 13.2L8.2 15.8Z" fill="#faf9f5" stroke="#faf9f5"/><path d="M17.4 18.3L13.7 12.4" stroke="#faf9f5" stroke-width=".8" opacity=".5"/></g></g></svg>
-        <span>Erasure</span>
+        <span>Erasure Studio</span>
       </a>
       <nav class="nav">
-        <button class="nav-link" type="button" id="aboutOpen">About erasure</button>
+        <button class="nav-link" type="button" id="aboutOpen">About Erasure Studio</button>
       </nav>
     </div>
   </header>
 
   <section class="intro">
-    <h1>Find the poem. <span>Leave the rest.</span></h1>
-    <p>An agent that may not write a single word. It can only black out the page until a poem remains.</p>
+    <div>
+      <h1>Find the poem. <span>Leave the rest.</span></h1>
+      <p class="tagline">Every page is a quiet field; we pull the weeds until a poem blooms.</p>
+    </div>
+    <p class="lede">An agent that may not write a single word. It can only black out the page until a poem remains.</p>
   </section>
 
   <main class="studio">
@@ -77,13 +80,6 @@
     </div>
   </main>
 
-  <section class="how">
-      <ol class="steps" aria-label="How it works">
-        <li><span class="num">1</span><div><strong>Choose a page</strong><p>A sample, or paste your own.</p></div></li>
-        <li><span class="num">2</span><div><strong>The agent reads</strong><p>It keeps a few words, in order. It cannot add any.</p></div></li>
-        <li><span class="num">3</span><div><strong>Make it yours</strong><p>Tap words to keep or erase, then save the card.</p></div></li>
-      </ol>
-  </section>
 
   <footer class="foot">
     <div class="foot-inner">
@@ -97,7 +93,7 @@
 
   <dialog class="about" id="about" aria-labelledby="aboutTitle">
     <form method="dialog">
-      <h2 id="aboutTitle">On erasure</h2>
+      <h2 id="aboutTitle">About Erasure Studio</h2>
       <p>An erasure poem is made by taking words away. The poet starts with a page someone else wrote and removes nearly all of it, until the few words left say something the page never meant to say.</p>
       <p>The form has a long, quiet history: Tom Phillips painting over a Victorian novel for fifty years in <em>A Humument</em>, Mary Ruefle whiting out old books, newspapers blacked out line by line with a marker.</p>
       <p>Here an agent reads the page and chooses what to keep. It cannot add, change, or reorder a word. Once it has chosen, the page is yours: tap any word to keep or erase it.</p>
